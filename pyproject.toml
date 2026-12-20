@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-derivatives-risk-engine"
+version = "0.1.0"
+description = "Modular Python engine for numerical integration, derivatives pricing (Black-Scholes & Monte Carlo), multi-asset Cholesky simulation, Greeks, and market risk metrics (VaR/CVaR)."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Miguel Ramírez Gonzalvo" },
+]
+keywords = [
+    "quantitative-finance",
+    "derivatives-pricing",
+    "risk-management",
+    "monte-carlo",
+    "black-scholes",
+    "var",
+    "cvar",
+]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra -v"
